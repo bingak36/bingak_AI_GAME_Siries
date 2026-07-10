@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [react(), devSignalingPlugin()],
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts', 'signaling/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'api/_signaling/**/*.test.ts'],
   },
 })

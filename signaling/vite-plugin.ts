@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
-import { closeRoom, createRoom, getRoom, getSignals, postSignal } from './handlers'
-import { MemoryStore } from './memory-store'
+import { closeRoom, createRoom, getRoom, getSignals, postSignal } from '../api/_signaling/handlers'
+import { MemoryStore } from '../api/_signaling/memory-store'
 
 function readBody(req: IncomingMessage): Promise<unknown> {
   return new Promise((resolve, reject) => {
