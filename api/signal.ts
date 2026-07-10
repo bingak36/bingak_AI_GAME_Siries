@@ -1,0 +1,28 @@
+import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { getSignals, postSignal } from '../signaling/handlers'
+import { getServerStore, SignalingConfigurationError } from '../signaling/server-store'
+
+function tokenFrom(req: VercelRequest): string | undefined {
+  const value = req.headers['x-bingak-signal-token']
+  return Array.isArray(value) ? value[0] : value
+}
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  res.setHeader('Cache-Control', 'no-store')
+  try {
+    const store = getServerStore()
+    if (req.method === 'POST') {
+      const result = await postSignal(store, req.body, tokenFrom(req))
+      return res.status(result.status).json(result.body)
+    }
+    if (req.method === 'GET') {
+      const result = await getSignals(store, req.query.code, req.query.for, tokenFrom(req))
+      return res.status(result.status).json(result.body)
+    }
+    return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' })
+  } catch (error) {
+    console.error('[api/signal]', error)
+    const status = error instanceof SignalingConfigurationError ? 503 : 500
+    return res.status(status).json({ error: status === 503 ? 'SIGNALING_UNAVAILABLE' : 'INTERNAL_ERROR' })
+  }
+}
