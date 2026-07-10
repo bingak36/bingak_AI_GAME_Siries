@@ -4,7 +4,7 @@ import {
   type RoomRecord,
   type SignalMessage,
   type SignalStore,
-} from './types'
+} from './types.js'
 
 interface Expiring<T> {
   value: T

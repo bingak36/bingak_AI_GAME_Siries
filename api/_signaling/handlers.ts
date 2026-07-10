@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import type { RoomRecord, SignalMessage, SignalStore } from './types'
+import type { RoomRecord, SignalMessage, SignalStore } from './types.js'
 
 export interface HandlerResult {
   status: number

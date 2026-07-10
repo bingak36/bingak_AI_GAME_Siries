@@ -5,7 +5,7 @@ import {
   type RoomRecord,
   type SignalMessage,
   type SignalStore,
-} from './types'
+} from './types.js'
 
 const CLOSED_ROOM_TTL_SECONDS = 5 * 60
 

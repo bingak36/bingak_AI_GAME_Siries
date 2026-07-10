@@ -1,6 +1,6 @@
-import { MemoryStore } from './memory-store'
-import { RedisStore } from './redis-store'
-import type { SignalStore } from './types'
+import { MemoryStore } from './memory-store.js'
+import { RedisStore } from './redis-store.js'
+import type { SignalStore } from './types.js'
 
 export class SignalingConfigurationError extends Error {}
 

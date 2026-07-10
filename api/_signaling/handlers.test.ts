@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { closeRoom, createRoom, getRoom, getSignals, postSignal } from './handlers'
-import { MemoryStore } from './memory-store'
+import { closeRoom, createRoom, getRoom, getSignals, postSignal } from './handlers.js'
+import { MemoryStore } from './memory-store.js'
 
 describe('시그널링 인증과 방 수명', () => {
   it('호스트 큐와 게스트 답변 큐를 각 토큰으로만 읽게 한다', async () => {

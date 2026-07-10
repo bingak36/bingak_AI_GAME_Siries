@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { getSignals, postSignal } from './_signaling/handlers'
-import { getServerStore, SignalingConfigurationError } from './_signaling/server-store'
+import { getSignals, postSignal } from './_signaling/handlers.js'
+import { getServerStore, SignalingConfigurationError } from './_signaling/server-store.js'
 
 function tokenFrom(req: VercelRequest): string | undefined {
   const value = req.headers['x-bingak-signal-token']
